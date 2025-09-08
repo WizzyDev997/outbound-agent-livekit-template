@@ -1,0 +1,52 @@
+# Frontend Web Avendo AG - Interface utilisateur
+# syntax=docker/dockerfile:1
+ARG PYTHON_VERSION=3.11.6
+FROM python:${PYTHON_VERSION}-slim
+
+# Prevents Python from writing pyc files.
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Keeps Python from buffering stdout and stderr to avoid situations where
+# the application crashes without emitting any logs due to buffering.
+ENV PYTHONUNBUFFERED=1
+
+# Create a non-privileged user that the app will run under.
+ARG UID=10001
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/home/appuser" \
+    --shell "/sbin/nologin" \
+    --uid "${UID}" \
+    appuser
+
+# Install system dependencies for Flask
+RUN apt-get update && \
+    apt-get install -y \
+    gcc \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+USER appuser
+
+WORKDIR /home/appuser
+
+# Copier les dépendances Flask
+COPY docker/requirements-frontend.txt .
+RUN python -m pip install --user --no-cache-dir -r requirements-frontend.txt
+
+# Copier les fichiers du frontend
+COPY avendo_web_interface.py .
+COPY avendo_outbound_caller.py .
+COPY services/ ./services/
+COPY public/ ./public/
+
+# Exposer le port 8080 pour le serveur web
+EXPOSE 8080
+
+# Variables d'environnement pour Flask
+ENV FLASK_APP=avendo_web_interface.py
+ENV FLASK_ENV=production
+
+# Run the Flask application
+ENTRYPOINT ["python", "avendo_web_interface.py"]

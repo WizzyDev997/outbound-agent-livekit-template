@@ -1,0 +1,30 @@
+# Configuration LiveKit Server Local
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+
+# Logging
+log_level: info
+
+# Keys for development
+keys:
+  devkey: secretsecretsecretsecretsecretsecret
+
+# RTC Configuration
+rtc:
+  use_external_ip: true
+  port_range_start: 50000
+  port_range_end: 60000
+  
+# Room configuration
+room:
+  auto_create: true
+  max_participants: 100
+
+# Turn server (disabled for local testing)
+turn:
+  enabled: false
+
+# Prometheus metrics
+prometheus:
+  port: 6060

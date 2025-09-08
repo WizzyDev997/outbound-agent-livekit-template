@@ -1,0 +1,50 @@
+properties:
+  configuration:
+    secrets:
+      - name: storage-key
+        value: "YOUR_AZURE_STORAGE_KEY"
+  template:
+    containers:
+      - image: YOUR_REGISTRY.azurecr.io/your-agent:latest
+        name: your-agent-name
+        resources:
+          cpu: 1
+          memory: 2Gi
+        volumeMounts:
+          - mountPath: /mnt/shared-storage
+            volumeName: shared-volume
+        env:
+          - name: LIVEKIT_URL
+            value: "wss://your-livekit-instance.livekit.cloud"
+          - name: LIVEKIT_API_KEY
+            value: "YOUR_LIVEKIT_API_KEY"
+          - name: LIVEKIT_API_SECRET
+            value: "YOUR_LIVEKIT_API_SECRET"
+          - name: AZURE_SPEECH_KEY
+            value: "YOUR_AZURE_SPEECH_KEY"
+          - name: AZURE_SPEECH_REGION
+            value: "YOUR_AZURE_REGION"
+          - name: AZURE_OPENAI_ENDPOINT
+            value: "https://YOUR_OPENAI_ENDPOINT.openai.azure.com/"
+          - name: AZURE_OPENAI_API_KEY
+            value: "YOUR_AZURE_OPENAI_API_KEY"
+          - name: AZURE_OPENAI_DEPLOYMENT_CHAT
+            value: "gpt-4o"
+          - name: AZURE_SPEECH_VOICE_REAL_ESTATE
+            value: "de-CH-LeniNeural"
+          - name: GOOGLE_CLIENT_ID
+            value: "YOUR_GOOGLE_CLIENT_ID"
+          - name: GOOGLE_CLIENT_SECRET
+            value: "YOUR_GOOGLE_CLIENT_SECRET"
+          - name: GOOGLE_REFRESH_TOKEN
+            value: "YOUR_GOOGLE_REFRESH_TOKEN"
+          - name: TWILIO_ACCOUNT_SID
+            value: "YOUR_TWILIO_ACCOUNT_SID"
+          - name: TWILIO_AUTH_TOKEN
+            value: "YOUR_TWILIO_AUTH_TOKEN"
+          - name: TWILIO_PHONE_NUMBER
+            value: "YOUR_TWILIO_PHONE_NUMBER"
+    volumes:
+      - name: shared-volume
+        storageType: AzureFile
+        storageName: your-storage-name
